@@ -17,11 +17,11 @@ if str(SRC_ROOT) not in sys.path:
 
 from retrieval.bm25 import build_query, evaluate_ranking, rank_files
 
-# Agent Retrieval Bench is a downloaded sibling repository. It supplies only
-# benchmark/corpus inputs; implementation and outputs stay in research-project.
-DEFAULT_ARB_ROOT = PROJECT_ROOT.parent / "agent-retrieval-bench"
-DEFAULT_BENCHMARK = DEFAULT_ARB_ROOT / "data/benchmark/v2_edit2ripple/edit2ripple.jsonl"
-DEFAULT_CORPUS = DEFAULT_ARB_ROOT / "data/corpus/v2_edit2ripple"
+# The exact ARB release inputs used by the study live under the project data
+# directory. Large chunk corpora are local-only; see data/README.md.
+DEFAULT_DATA_ROOT = PROJECT_ROOT / "data"
+DEFAULT_BENCHMARK = DEFAULT_DATA_ROOT / "benchmark/v2_edit2ripple/edit2ripple.jsonl"
+DEFAULT_CORPUS = DEFAULT_DATA_ROOT / "corpus/v2_edit2ripple"
 DEFAULT_OUTPUT = PROJECT_ROOT / "results/bm25_edit2ripple_all.csv"
 DEFAULT_SUMMARY = PROJECT_ROOT / "results/bm25_edit2ripple_summary.json"
 CSV_COLUMNS = (

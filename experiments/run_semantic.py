@@ -22,9 +22,9 @@ from experiments.run_bm25 import corpus_path, read_jsonl, validate_corpus
 from retrieval.bm25 import build_query, evaluate_ranking
 from retrieval.semantic import DEFAULT_MODEL_NAME, encode_chunks, load_model, rank_files
 
-DEFAULT_ARB_ROOT = PROJECT_ROOT.parent / "agent-retrieval-bench"
-DEFAULT_BENCHMARK = DEFAULT_ARB_ROOT / "data/benchmark/v2_edit2ripple/edit2ripple.jsonl"
-DEFAULT_CORPUS = DEFAULT_ARB_ROOT / "data/corpus/v2_edit2ripple"
+DEFAULT_DATA_ROOT = PROJECT_ROOT / "data"
+DEFAULT_BENCHMARK = DEFAULT_DATA_ROOT / "benchmark/v2_edit2ripple/edit2ripple.jsonl"
+DEFAULT_CORPUS = DEFAULT_DATA_ROOT / "corpus/v2_edit2ripple"
 DEFAULT_OUTPUT = PROJECT_ROOT / "results/semantic_edit2ripple_first10.csv"
 CSV_COLUMNS = (
     "task_id",

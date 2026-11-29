@@ -24,7 +24,7 @@ if str(SRC) not in sys.path:
 from tasks import adapt_task
 
 RESULTS = ROOT / "results"
-ARB = ROOT.parent / "agent-retrieval-bench"
+DATA_ROOT = ROOT / "data"
 TASKS = ("edit2ripple", "trace2code", "code2test")
 METHODS = ("bm25", "semantic", "hybrid")
 DISPLAY = {"bm25": "BM25", "semantic": "Semantic", "hybrid": "Hybrid RRF"}
@@ -51,7 +51,7 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 def sample_path(task: str) -> Path:
     filename = "edit2ripple.jsonl" if task == "edit2ripple" else "samples.jsonl"
-    return ARB / f"data/benchmark/v2_{task}" / filename
+    return DATA_ROOT / f"benchmark/v2_{task}" / filename
 
 
 def load() -> tuple[dict[str, dict[str, list[dict[str, str]]]], dict[str, dict[str, dict[str, Any]]]]:

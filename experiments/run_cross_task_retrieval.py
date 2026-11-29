@@ -27,7 +27,7 @@ from retrieval.hybrid import DEFAULT_RRF_K, reciprocal_rank_fusion
 from retrieval.semantic import DEFAULT_MODEL_NAME, load_model, rank_files as rank_semantic
 from tasks import RetrievalTask, adapt_task
 
-ARB_ROOT = PROJECT_ROOT.parent / "agent-retrieval-bench"
+DATA_ROOT = PROJECT_ROOT / "data"
 CSV_COLUMNS = (
     "task_id",
     "task_type",
@@ -48,8 +48,8 @@ CSV_COLUMNS = (
 
 def defaults(task_type: str, method: str, limit: int | None) -> tuple[Path, Path, Path]:
     release = f"v2_{task_type}"
-    benchmark = ARB_ROOT / "data/benchmark" / release / "samples.jsonl"
-    corpus = ARB_ROOT / "data/corpus" / release
+    benchmark = DATA_ROOT / "benchmark" / release / "samples.jsonl"
+    corpus = DATA_ROOT / "corpus" / release
     suffix = "first10" if limit == 10 else "all"
     output = PROJECT_ROOT / "results" / ("validation" if limit == 10 else "") / f"{task_type}_{method}_{suffix}.csv"
     return benchmark, corpus, output
