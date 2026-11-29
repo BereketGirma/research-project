@@ -1,0 +1,19 @@
+services:
+  research:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: arb-retrieval-study:paper
+    environment:
+      DATA_ROOT: /workspace/data
+      RESULTS_DIR: /workspace/results/reproduction
+      PUBLISHED_RESULTS_DIR: /workspace/results
+      HF_HOME: /cache/huggingface
+      TOKENIZERS_PARALLELISM: "false"
+    volumes:
+      - ./data:/workspace/data
+      - ./results:/workspace/results
+      - huggingface-cache:/cache/huggingface
+
+volumes:
+  huggingface-cache:

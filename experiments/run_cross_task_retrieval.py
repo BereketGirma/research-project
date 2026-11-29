@@ -24,10 +24,16 @@ for path in (PROJECT_ROOT, SRC_ROOT):
 from experiments.run_bm25 import corpus_path, read_jsonl, validate_corpus
 from retrieval.bm25 import evaluate_ranking, rank_files as rank_bm25, searchable_text
 from retrieval.hybrid import DEFAULT_RRF_K, reciprocal_rank_fusion
-from retrieval.semantic import DEFAULT_MODEL_NAME, load_model, rank_files as rank_semantic
+from retrieval.semantic import (
+    DEFAULT_MODEL_NAME,
+    DEFAULT_MODEL_REVISION,
+    load_model,
+    rank_files as rank_semantic,
+)
 from tasks import RetrievalTask, adapt_task
 
-DATA_ROOT = PROJECT_ROOT / "data"
+DATA_ROOT = Path(os.environ.get("DATA_ROOT", PROJECT_ROOT / "data"))
+RESULTS_ROOT = Path(os.environ.get("RESULTS_DIR", PROJECT_ROOT / "results"))
 CSV_COLUMNS = (
     "task_id",
     "task_type",
@@ -42,6 +48,7 @@ CSV_COLUMNS = (
     "recall_at_10",
     "reciprocal_rank",
     "model",
+    "model_revision",
     "rrf_k",
 )
 
@@ -51,11 +58,18 @@ def defaults(task_type: str, method: str, limit: int | None) -> tuple[Path, Path
     benchmark = DATA_ROOT / "benchmark" / release / "samples.jsonl"
     corpus = DATA_ROOT / "corpus" / release
     suffix = "first10" if limit == 10 else "all"
-    output = PROJECT_ROOT / "results" / ("validation" if limit == 10 else "") / f"{task_type}_{method}_{suffix}.csv"
+    output = RESULTS_ROOT / ("validation" if limit == 10 else "") / f"{task_type}_{method}_{suffix}.csv"
     return benchmark, corpus, output
 
 
-def row_for(task: RetrievalTask, top_files: list[str], *, model: str = "", rrf_k: str = "") -> dict[str, Any]:
+def row_for(
+    task: RetrievalTask,
+    top_files: list[str],
+    *,
+    model: str = "",
+    model_revision: str = "",
+    rrf_k: str = "",
+) -> dict[str, Any]:
     metrics = evaluate_ranking(task.gold_files, top_files)
     anchor = task.excluded_files[0] if task.task_type == "edit2ripple" and task.excluded_files else ""
     return {
@@ -72,6 +86,7 @@ def row_for(task: RetrievalTask, top_files: list[str], *, model: str = "", rrf_k
         "recall_at_10": metrics.recall_at_10,
         "reciprocal_rank": metrics.reciprocal_rank,
         "model": model,
+        "model_revision": model_revision,
         "rrf_k": rrf_k,
     }
 
@@ -214,6 +229,7 @@ def run_base(
                 task,
                 [result.path for result in ranked],
                 model=DEFAULT_MODEL_NAME if method == "semantic" else "",
+                model_revision=DEFAULT_MODEL_REVISION if method == "semantic" else "",
             )
             ordered = [rows_by_id[item.task_id] for item in tasks if item.task_id in rows_by_id]
             write_rows(partial, ordered)
@@ -228,6 +244,7 @@ def run_base(
         task_type=task_type,
         method=method,
         model=DEFAULT_MODEL_NAME if method == "semantic" else None,
+        model_revision=DEFAULT_MODEL_REVISION if method == "semantic" else None,
         device=device if method == "semantic" else None,
         chunks_encoded=encoded_total if method == "semantic" else None,
         chunk_vectors_reused_by_exact_document_match=reused_total if method == "semantic" else None,
@@ -288,7 +305,7 @@ def main() -> None:
     output = args.output or default_output
     if args.method == "hybrid":
         suffix = "first10" if args.limit == 10 else "all"
-        directory = PROJECT_ROOT / "results" / ("validation" if args.limit == 10 else "")
+        directory = RESULTS_ROOT / ("validation" if args.limit == 10 else "")
         summary = run_hybrid(
             args.bm25 or directory / f"{args.task_type}_bm25_{suffix}.csv",
             args.semantic or directory / f"{args.task_type}_semantic_{suffix}.csv",

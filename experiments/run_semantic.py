@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
 import time
 from collections import OrderedDict
@@ -20,12 +21,19 @@ for path in (PROJECT_ROOT, SRC_ROOT):
 
 from experiments.run_bm25 import corpus_path, read_jsonl, validate_corpus
 from retrieval.bm25 import build_query, evaluate_ranking
-from retrieval.semantic import DEFAULT_MODEL_NAME, encode_chunks, load_model, rank_files
+from retrieval.semantic import (
+    DEFAULT_MODEL_NAME,
+    DEFAULT_MODEL_REVISION,
+    encode_chunks,
+    load_model,
+    rank_files,
+)
 
-DEFAULT_DATA_ROOT = PROJECT_ROOT / "data"
+DEFAULT_DATA_ROOT = Path(os.environ.get("DATA_ROOT", PROJECT_ROOT / "data"))
+DEFAULT_RESULTS_ROOT = Path(os.environ.get("RESULTS_DIR", PROJECT_ROOT / "results"))
 DEFAULT_BENCHMARK = DEFAULT_DATA_ROOT / "benchmark/v2_edit2ripple/edit2ripple.jsonl"
 DEFAULT_CORPUS = DEFAULT_DATA_ROOT / "corpus/v2_edit2ripple"
-DEFAULT_OUTPUT = PROJECT_ROOT / "results/semantic_edit2ripple_first10.csv"
+DEFAULT_OUTPUT = DEFAULT_RESULTS_ROOT / "semantic_edit2ripple_first10.csv"
 CSV_COLUMNS = (
     "task_id",
     "repo",
@@ -37,6 +45,7 @@ CSV_COLUMNS = (
     "recall_at_10",
     "reciprocal_rank",
     "model",
+    "model_revision",
 )
 
 
@@ -46,6 +55,7 @@ def run(
     output_path: Path,
     limit: int | None = 10,
     model_name: str = DEFAULT_MODEL_NAME,
+    model_revision: str = DEFAULT_MODEL_REVISION,
     batch_size: int = 64,
     summary_path: Path | None = None,
 ) -> dict[str, float | int | str]:
@@ -60,7 +70,7 @@ def run(
     if not samples:
         raise ValueError(f"No benchmark tasks found in {benchmark_path}")
 
-    model = load_model(model_name, device="cpu")
+    model = load_model(model_name, device="cpu", revision=model_revision)
     # Group tasks by snapshot, encode each snapshot once, then release its
     # chunks and embeddings before moving to the next snapshot. OrderedDict
     # preserves first appearance and rows are restored to benchmark order.
@@ -114,6 +124,7 @@ def run(
                 "recall_at_10": metrics.recall_at_10,
                 "reciprocal_rank": metrics.reciprocal_rank,
                 "model": model_name,
+                "model_revision": model_revision,
             }
 
     if any(row is None for row in ordered_rows):
@@ -132,6 +143,7 @@ def run(
         "mean_recall_at_10": sum(float(row["recall_at_10"]) for row in rows) / count,
         "mrr": sum(float(row["reciprocal_rank"]) for row in rows) / count,
         "model": model_name,
+        "model_revision": model_revision,
         "device": "cpu",
         "elapsed_seconds": time.perf_counter() - started_at,
     }
@@ -150,6 +162,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--limit", type=int, default=10)
     parser.add_argument("--model", default=DEFAULT_MODEL_NAME)
+    parser.add_argument("--model-revision", default=DEFAULT_MODEL_REVISION)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--summary", type=Path)
     args = parser.parse_args()
@@ -159,6 +172,7 @@ def main() -> None:
         args.output,
         args.limit,
         args.model,
+        args.model_revision,
         args.batch_size,
         args.summary,
     )
@@ -167,6 +181,7 @@ def main() -> None:
     print(f"Mean Recall@10: {summary['mean_recall_at_10']:.4f}")
     print(f"MRR: {summary['mrr']:.4f}")
     print(f"Model: {summary['model']}")
+    print(f"Model revision: {summary['model_revision']}")
     print(f"Per-task results: {args.output}")
     if args.summary is not None:
         print(f"Summary: {args.summary}")

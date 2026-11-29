@@ -1,9 +1,20 @@
 # Repository context retrieval experiments
 
-Lexical, semantic, and hybrid file retrieval baselines for Agent Retrieval Bench
-`v2_edit2ripple` subset. The downloaded benchmark is expected in the sibling
-checkout `../agent-retrieval-bench/data/` by default; all paths can be
-overridden with command-line flags.
+Lexical, semantic, and hybrid file retrieval baselines for Agent Retrieval
+Bench `v2_edit2ripple`, `v2_trace2code`, and `v2_code2test`. Benchmark records
+are versioned under `data/benchmark/`; the large local corpora live under
+`data/corpus/` and are excluded from Git.
+
+For a checksum-verified, containerized reproduction of the complete study, see
+[REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
+Quick container smoke test:
+
+```sh
+docker compose build
+docker compose run --rm research scripts/reproduce.sh data
+docker compose run --rm research scripts/reproduce.sh test
+```
 
 All retrieval strategies use the same experimental setup:
 

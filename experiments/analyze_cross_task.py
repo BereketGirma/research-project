@@ -6,6 +6,7 @@ from __future__ import annotations
 import csv
 import html
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -22,9 +23,10 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from tasks import adapt_task
+from retrieval.semantic import DEFAULT_MODEL_REVISION
 
-RESULTS = ROOT / "results"
-DATA_ROOT = ROOT / "data"
+RESULTS = Path(os.environ.get("RESULTS_DIR", ROOT / "results"))
+DATA_ROOT = Path(os.environ.get("DATA_ROOT", ROOT / "data"))
 TASKS = ("edit2ripple", "trace2code", "code2test")
 METHODS = ("bm25", "semantic", "hybrid")
 DISPLAY = {"bm25": "BM25", "semantic": "Semantic", "hybrid": "Hybrid RRF"}
@@ -108,6 +110,7 @@ def write_summaries(data: dict[str, dict[str, list[dict[str, str]]]]) -> dict[st
                 for method in METHODS
             },
             "semantic_model": "sentence-transformers/all-MiniLM-L6-v2",
+            "semantic_model_revision": DEFAULT_MODEL_REVISION,
             "hybrid": {"method": "file_level_reciprocal_rank_fusion", "rrf_k": 60, "input_depth": 10},
         }
         (RESULTS / f"{task}_summary.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

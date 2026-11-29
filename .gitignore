@@ -7,6 +7,8 @@ __pycache__/
 # ARB corpus snapshots are required locally but are too large for Git.
 # Benchmark records and release manifests under data/benchmark remain tracked.
 data/corpus/
+data/releases/
+results/reproduction/
 
 # C extensions
 *.so

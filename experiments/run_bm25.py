@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any, Iterable
@@ -19,11 +20,12 @@ from retrieval.bm25 import build_query, evaluate_ranking, rank_files
 
 # The exact ARB release inputs used by the study live under the project data
 # directory. Large chunk corpora are local-only; see data/README.md.
-DEFAULT_DATA_ROOT = PROJECT_ROOT / "data"
+DEFAULT_DATA_ROOT = Path(os.environ.get("DATA_ROOT", PROJECT_ROOT / "data"))
+DEFAULT_RESULTS_ROOT = Path(os.environ.get("RESULTS_DIR", PROJECT_ROOT / "results"))
 DEFAULT_BENCHMARK = DEFAULT_DATA_ROOT / "benchmark/v2_edit2ripple/edit2ripple.jsonl"
 DEFAULT_CORPUS = DEFAULT_DATA_ROOT / "corpus/v2_edit2ripple"
-DEFAULT_OUTPUT = PROJECT_ROOT / "results/bm25_edit2ripple_all.csv"
-DEFAULT_SUMMARY = PROJECT_ROOT / "results/bm25_edit2ripple_summary.json"
+DEFAULT_OUTPUT = DEFAULT_RESULTS_ROOT / "bm25_edit2ripple_all.csv"
+DEFAULT_SUMMARY = DEFAULT_RESULTS_ROOT / "bm25_edit2ripple_summary.json"
 CSV_COLUMNS = (
     "task_id",
     "repo",

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -19,10 +20,11 @@ if str(SRC_ROOT) not in sys.path:
 from retrieval.bm25 import evaluate_ranking
 from retrieval.hybrid import DEFAULT_RRF_K, reciprocal_rank_fusion
 
-DEFAULT_BM25 = PROJECT_ROOT / "results/bm25_edit2ripple_all.csv"
-DEFAULT_SEMANTIC = PROJECT_ROOT / "results/semantic_edit2ripple_all.csv"
-DEFAULT_OUTPUT = PROJECT_ROOT / "results/hybrid_edit2ripple_all.csv"
-DEFAULT_SUMMARY = PROJECT_ROOT / "results/hybrid_edit2ripple_summary.json"
+DEFAULT_RESULTS_ROOT = Path(os.environ.get("RESULTS_DIR", PROJECT_ROOT / "results"))
+DEFAULT_BM25 = DEFAULT_RESULTS_ROOT / "bm25_edit2ripple_all.csv"
+DEFAULT_SEMANTIC = DEFAULT_RESULTS_ROOT / "semantic_edit2ripple_all.csv"
+DEFAULT_OUTPUT = DEFAULT_RESULTS_ROOT / "hybrid_edit2ripple_all.csv"
+DEFAULT_SUMMARY = DEFAULT_RESULTS_ROOT / "hybrid_edit2ripple_summary.json"
 CSV_COLUMNS = (
     "task_id",
     "repo",

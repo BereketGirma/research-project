@@ -11,6 +11,7 @@ from numpy.typing import NDArray
 from retrieval.bm25 import build_query, searchable_text
 
 DEFAULT_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+DEFAULT_MODEL_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
 
 
 class Encoder(Protocol):
@@ -28,12 +29,21 @@ class SemanticFileResult:
     chunk_id: str
 
 
-def load_model(model_name: str = DEFAULT_MODEL_NAME, device: str = "cpu") -> Encoder:
+def load_model(
+    model_name: str = DEFAULT_MODEL_NAME,
+    device: str = "cpu",
+    revision: str = DEFAULT_MODEL_REVISION,
+) -> Encoder:
     """Load the documented sentence-transformer lazily."""
 
     from sentence_transformers import SentenceTransformer
 
-    return SentenceTransformer(model_name, device=device, trust_remote_code=False)
+    return SentenceTransformer(
+        model_name,
+        device=device,
+        revision=revision,
+        trust_remote_code=False,
+    )
 
 
 def encode_chunks(

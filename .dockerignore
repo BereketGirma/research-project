@@ -1,0 +1,12 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.py[codz]
+.DS_Store
+data/corpus
+data/releases
+results/reproduction
+.pytest_cache
+.mypy_cache
+.ruff_cache
