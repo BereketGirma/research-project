@@ -1,0 +1,27 @@
+{
+  "benchmark": "Agent Retrieval Bench v2_code2test",
+  "total_tasks_evaluated": 106,
+  "methods": {
+    "bm25": {
+      "recall_at_5": 0.13836477987421383,
+      "recall_at_10": 0.25,
+      "mrr": 0.09852875112309076
+    },
+    "semantic": {
+      "recall_at_5": 0.23113207547169812,
+      "recall_at_10": 0.3606918238993711,
+      "mrr": 0.16278451632225216
+    },
+    "hybrid": {
+      "recall_at_5": 0.24371069182389937,
+      "recall_at_10": 0.35377358490566035,
+      "mrr": 0.1376946690625936
+    }
+  },
+  "semantic_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "hybrid": {
+    "method": "file_level_reciprocal_rank_fusion",
+    "rrf_k": 60,
+    "input_depth": 10
+  }
+}

@@ -1,0 +1,389 @@
+task_id,task_type,repo,base_commit,anchor_file,query_text,excluded_files,gold_files,top_10_files,recall_at_5,recall_at_10,reciprocal_rank,model,rrf_k
+42f8d46378b0c049f2eb66a8,trace2code,caddyserver/caddy,aed1af59763d54520a9c72f1fd0222d43904ebfd,,"go test ./.
+$ go test ./.
+FAIL	github.com/caddyserver/caddy/v2 [build failed]
+FAIL
+
+go: downloading github.com/caddyserver/certmagic v0.25.2
+go: downloading golang.org/x/sys v0.42.0
+go: downloading golang.org/x/term v0.41.0
+go: downloading golang.org/x/net v0.52.0
+go: downloading golang.org/x/crypto v0.49.0
+go: downloading golang.org/x/text v0.35.0
+# github.com/caddyserver/caddy/v2 [github.com/caddyserver/caddy/v2.test]
+./listeners_test.go:195:19: sqs.getEncryptedClientHelloKeys undefined (type *sharedQUICState has no field or method getEncryptedClientHelloKeys)
+./listeners_test.go:217:18: sqs.getEncryptedClientHelloKeys undefined (type *sharedQUICState has no field or method getEncryptedClientHelloKeys)
+./listeners_test.go:227:18: sqs.getEncryptedClientHelloKeys undefined (type *sharedQUICState has no field or method getEncryptedClientHelloKeys)
+go_test_package
+local_test_reproduction",[],"[""listeners.go""]","[""modules/caddytls/ech.go"", ""modules/caddypki/crypto.go"", ""modules/caddytls/tls.go"", ""modules/caddytls/capools.go"", ""caddyconfig/httploader.go"", ""caddytest/integration/h2listener_test.go"", ""AGENTS.md"", ""admin_test.go"", ""modules/caddytls/certmanagers.go"", ""modules/caddypki/certificates.go""]",0.0,0.0,0.0,sentence-transformers/all-MiniLM-L6-v2,
+5bdeecc5409069d28e667e6d,trace2code,caddyserver/caddy,ca0ca67fbdb831c026d334dfd77ecc653f321876,,"go test ./caddyconfig/caddyfile
+$ go test ./caddyconfig/caddyfile
+--- FAIL: TestFormatter (0.00s)
+    formatter_test.go:503: 
+        [TEST 28: imports before global options block keep standalone brace]
+        ====== EXPECTED ======
+        import ./conf.d/matcher_my_subnet.caddy
+        import ./conf.d/matcher_not_my_subnet.caddy
+        {
+        	order crowdsec first
+        	order appsec after crowdsec
+        }
+        
+        ====== ACTUAL ======
+        import ./conf.d/matcher_my_subnet.caddy
+        import ./conf.d/matcher_not_my_subnet.caddy {
+        	order crowdsec first
+        	order appsec after crowdsec
+        }
+        ^^^^^^^^^^^^^^^^^^^^^
+{""level"":""warn"",""ts"":1778079546.855503,""logger"":""caddyfile"",""msg"":""Placeholder {args[]} cannot have an empty index"",""file"":""test:1"",""import_chain"":[]}
+{""level"":""warn"",""ts"":1778079546.855531,""logger"":""caddyfile"",""msg"":""Variadic placeholder {args[-1:]} indices are out of bounds, only 10 argument(s) exist"",""file"":""test:1"",""import_chain"":[]}
+{""level"":""warn"",""ts"":1778079546.855532,""logger"":""caddyfile"",""msg"":""Variadic placeholder {args[:11]} indices are out of bounds, only 10 argument(s) exist"",""file"":""test:1"",""import_chain"":[]}
+{""level"":""warn"",""ts"":1778079546.855534,""logger"":""caddyfile"",""msg"":""Variadic placeholder {args[10:0]} indices are out of bounds, only 10 argument(s) exist"",""file"":""test:1"",""import_chain"":[]}
+{""level"":""warn"",""ts"":1778079546.8619,""msg"":""Import file is empty"",""file"":""/Users/eyuansu62/llm_judge/a-good-project/data/repro_worktrees/caddyserver__caddy/f53d5e266229320e6414c55a/caddyconfig/caddyfile/testdata/empty.txt""}
+{""level"":""warn"",""ts"":1778079546.862775,""msg"":""Import file is empty"",""file"":""/Users/eyuansu62/llm_judge/a-good-project/data/repro_worktrees/caddyserver__caddy/f53d5e266229320e6414c55a/caddyconfig/caddyfile/testdata/only_white_space.txt""}
+{""level"":""warn"",""ts"":1778079546.8794482,""msg"":""No files matching import glob pattern"",""pattern"":""notfound/*""}
+--- FAIL: TestGlobalOptionsAfterImportedSnippetsGivesHelpfulError (0.00s)
+    parse_test.go:959: Expected error to start with 'global options block must appear before import directives; move the global options block to the top of the Caddyfile' but got 'syntax error: unexpected token 'import', expecting '{', at Testfile:2 import chain: ['']'
+FAIL
+FAIL	github.com/caddyserver/caddy/v2/caddyconfig/caddyfile	1.472s
+FAIL
+go_test_package
+local_test_reproduction",[],"[""caddyconfig/caddyfile/formatter.go"", ""caddyconfig/caddyfile/parse.go""]","[""modules/caddytls/matchers.go"", ""modules/caddyhttp/matchers.go"", ""caddytest/integration/sni_test.go"", ""modules/caddyhttp/vars.go"", ""caddyconfig/caddyfile/parse_test.go"", ""modules/caddyhttp/ip_matchers.go"", ""modules/caddyhttp/matchers_test.go"", ""caddyconfig/httpcaddyfile/builtins_test.go"", ""caddyconfig/httpcaddyfile/options_test.go"", ""caddyconfig/httpcaddyfile/httptype.go""]",0.0,0.0,0.0,sentence-transformers/all-MiniLM-L6-v2,
+9d7b952a6132256cd66c9612,trace2code,caddyserver/caddy,18ab0f955fc1075d7727c7658dbfb734c673a5c9,,"go test ./modules/caddytls
+$ go test ./modules/caddytls
+--- FAIL: TestACMEIssuerExpandPlaceholders (0.00s)
+    acmeissuer_test.go:32: CA: got ""{env.CADDY_TEST_CA_URL}"", want ""https://acme.example.com/directory""
+    acmeissuer_test.go:35: TestCA: got ""{env.CADDY_TEST_TEST_CA_URL}"", want ""https://acme2.example.com/directory""
+    acmeissuer_test.go:38: ExternalAccount.KeyID: got ""{env.CADDY_TEST_EAB_KEY_ID}"", want ""example-key-id""
+    acmeissuer_test.go:41: ExternalAccount.MACKey: got ""{env.CADDY_TEST_EAB_MAC_KEY}"", want ""example-mac-key""
+{""level"":""warn"",""ts"":1778079434.4739041,""msg"":""The 'trusted_ca_cert' field is deprecated. Use the 'trust_pool' field instead.""}
+{""level"":""warn"",""ts"":1778079434.4739451,""msg"":""The 'trusted_ca_cert_file' field is deprecated. Use the 'trust_pool' field instead.""}
+{""level"":""warn"",""ts"":1778079434.4739578,""msg"":""The 'trusted_ca_cert' field is deprecated. Use the 'trust_pool' field instead.""}
+{""level"":""warn"",""ts"":1778079434.474006,""msg"":""The 'trusted_ca_cert' field is deprecated. Use the 'trust_pool' field instead.""}
+{""level"":""warn"",""ts"":1778079434.474051,""msg"":""The 'trusted_ca_cert' field is deprecated. Use the 'trust_pool' field instead.""}
+{""level"":""warn"",""ts"":1778079434.474071,""msg"":""The 'trusted_ca_cert_file' field is deprecated. Use the 'trust_pool' field instead.""}
+{""level"":""warn"",""ts"":1778079434.474077,""msg"":""The 'trusted_ca_cert_file' field is deprecated. Use the 'trust_pool' field instead.""}
+{""level"":""warn"",""ts"":1778079434.4740832,""msg"":""The 'trusted_ca_cert_file' field is deprecated. Use the 'trust_pool' field instead.""}
+2026-05-06T22:57:14.520+0800	ERROR	caddytls/matchers.go:430	invalid local IP address	{""ip"": ""127.0.0.300""}
+github.com/caddyserver/caddy/v2/modules/caddytls.MatchLocalIP.Match
+	/Users/eyuansu62/llm_judge/a-good-project/data/repro_worktrees/caddyserver__caddy/35708e6846e581289d121a5c/modules/caddytls/matchers.go:430
+github.com/caddyserver/caddy/v2/modules/caddytls.TestLocalIPMatcher
+	/Users/eyuansu62/llm_judge/a-good-project/data/repro_worktrees/caddyserver__caddy/35708e6846e581289d121a5c/modules/caddytls/matchers_test.go:277
+testing.tRunner
+	/opt/homebrew/Cellar/go/1.25.6/libexec/src/testing/testing.go:1934
+FAIL
+FAIL	github.com/caddyserver/caddy/v2/modules/caddytls	0.820s
+FAIL
+go_test_package
+local_test_reproduction",[],"[""modules/caddytls/acmeissuer.go""]","[""caddytest/integration/caddyfile_adapt/global_options_acme.caddyfiletest"", ""caddytest/integration/caddyfile_adapt/global_options_skip_install_trust.caddyfiletest"", ""caddytest/integration/caddyfile_adapt/acme_server_sign_with_root.caddyfiletest"", ""caddytest/integration/caddyfile_adapt/acme_server_default_challenges.caddyfiletest"", ""caddytest/integration/caddyfile_adapt/tls_acme_preferred_chains.caddyfiletest"", ""caddytest/integration/caddyfile_adapt/tls_automation_policies_1.caddyfiletest"", ""caddytest/integration/caddyfile_adapt/acme_server_policy-deny.caddyfiletest"", ""caddytest/integration/acmeserver_test.go"", ""caddytest/integration/caddyfile_adapt/acme_server_multi_custom_challenges.caddyfiletest"", ""caddytest/integration/caddyfile_adapt/tls_internal_options.caddyfiletest""]",0.0,0.0,0.0,sentence-transformers/all-MiniLM-L6-v2,
+d4149b3f568dfe275250b62e,trace2code,caddyserver/caddy,ef496e58ef9e7844cf8f1831030713ee5e9b354b,,"go test ./modules/caddyhttp/caddyauth
+$ go test ./modules/caddyhttp/caddyauth
+--- FAIL: TestAuthenticationSetsUserPlaceholdersOnUnauthorized (0.00s)
+    caddyauth_test.go:67: expected http.auth.user.id to be alice, got """" (ok=false)
+FAIL
+FAIL	github.com/caddyserver/caddy/v2/modules/caddyhttp/caddyauth	1.224s
+FAIL
+
+go: downloading go.uber.org/zap v1.27.1
+go: downloading github.com/spf13/cobra v1.10.2
+go: downloading golang.org/x/sync v0.20.0
+go: downloading golang.org/x/crypto v0.50.0
+go: downloading golang.org/x/term v0.42.0
+go: downloading github.com/KimMachineGun/automemlimit v0.7.5
+go: downloading github.com/aryann/difflib v0.0.0-20210328193216-ff5ff6dc229b
+go: downloading github.com/caddyserver/certmagic v0.25.3
+go: downloading github.com/spf13/pflag v1.0.10
+go: downloading go.uber.org/automaxprocs v1.6.0
+go: downloading go.uber.org/zap/exp v0.3.0
+go: downloading golang.org/x/crypto/x509roots/fallback v0.0.0-20260213171211-a408498e5541
+go: downloading github.com/libdns/libdns v1.1.1
+go: downloading github.com/mholt/acmez/v3 v3.1.6
+go: downloading github.com/cespare/xxhash/v2 v2.3.0
+go: downloading github.com/prometheus/client_golang v1.23.2
+go: downloading golang.org/x/sys v0.43.0
+go: downloading github.com/cespare/xxhash v1.1.0
+go: downloading golang.org/x/time v0.15.0
+go: downloading github.com/google/cel-go v0.28.0
+go: downloading go.opentelemetry.io/contrib/exporters/autoexport v0.65.0
+go: downloading go.opentelemetry.io/otel/sdk/metric v1.43.0
+go: downloading go.opentelemetry.io/otel/sdk v1.43.0
+go: downloading go.opentelemetry.io/otel v1.43.0
+go: downloading go.opentelemetry.io/contrib/bridges/prometheus v0.68.0
+go: downloading golang.org/x/net v0.53.0
+go: downloading github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58
+go: downloading go.uber.org/multierr v1.11.0
+go: downloading github.com/cpuguy83/go-md2man/v2 v2.0.7
+go: downloading go.yaml.in/yaml/v3 v3.0.4
+go: downloading github.com/smallstep/certificates v0.30.2
+go: downloading github.com/smallstep/truststore v0.13.0
+go: downloading go.step.sm/crypto v0.77.1
+go: downloading github.com/caddyserver/zerossl v0.1.5
+go: downloading github.com/cloudflare/circl v1.6.3
+go: downloading github.com/klauspost/cpuid/v2 v2.3.0
+go: downloading github.com/tailscale/tscert v0.0.0-20251216020129-aea342f6d747
+go: downloading github.com/miekg/dns v1.1.72
+go: downloading github.com/zeebo/blake3 v0.2.4
+go: downloading github.com/beorn7/perks v1.0.1
+go: downloading github.com/prometheus/client_model v0.6.2
+go: downloading github.com/prometheus/common v0.67.5
+go: downloading google.golang.org/protobuf v1.36.11
+go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260401024825-9d38bb4040a9
+go: downloading cel.dev/expr v0.25.1
+go: downloading github.com/antlr4-go/antlr/v4 v4.13.1
+go: downloading golang.org/x/text v0.36.0
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.19.0
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.19.0
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.43.0
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.43.0
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.43.0
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.43.0
+go: downloading go.opentelemetry.io/otel/exporters/prometheus v0.65.0
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.43.0
+go: downloading go.opentelemetry.io/otel/exporters/stdout/stdoutlog v0.19.0
+go: downloading go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.43.0
+go: downloading go.opentelemetry.io/otel/exporters/stdout/stdouttrace v1.43.0
+go: downloading go.opentelemetry.io/otel/sdk/log v0.19.0
+go: downloading go.opentelemetry.io/otel/metric v1.43.0
+go: downloading github.com/russross/blackfriday/v2 v2.1.0
+go: downloading howett.net/plist v1.0.0
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/smallstep/nosql v0.8.0
+...[truncated]
+go_test_package
+local_test_reproduction",[],"[""modules/caddyhttp/caddyauth/caddyauth.go""]","[""modules/caddyhttp/caddyauth/basicauth.go"", ""modules/caddyhttp/caddyauth/caddyauth.go"", ""modules/caddyhttp/caddyauth/caddyfile.go"", ""caddytest/integration/autohttps_test.go"", ""modules/caddyhttp/app.go"", ""modules/caddytls/ech.go"", ""modules/caddyhttp/caddyauth/command.go"", ""modules/caddyhttp/caddyauth/argon2id.go"", ""modules/caddyhttp/requestbody/requestbody.go"", ""modules/caddyhttp/marshalers.go""]",1.0,1.0,0.5,sentence-transformers/all-MiniLM-L6-v2,
+de059c1c2e3ffc63820ce0e4,trace2code,caddyserver/caddy,4f504588669e28373f455b694539475ffe4d2926,,"go test ./caddyconfig/httpcaddyfile
+$ go test ./caddyconfig/httpcaddyfile
+FAIL	github.com/caddyserver/caddy/v2/caddyconfig/httpcaddyfile [build failed]
+FAIL
+
+go: downloading github.com/google/cel-go v0.27.0
+go: downloading github.com/DeRuina/timberjack v1.4.0
+go: downloading golang.org/x/crypto/x509roots/fallback v0.0.0-20260323153451-8400f4a93807
+go: downloading google.golang.org/grpc v1.79.3
+go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260226221140-a57be14db171
+go: downloading github.com/jackc/pgx/v5 v5.8.0
+go: downloading github.com/go-jose/go-jose/v4 v4.1.3
+go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0
+go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260226221140-a57be14db171
+go: downloading go.opentelemetry.io/otel v1.42.0
+go: downloading go.opentelemetry.io/otel/metric v1.42.0
+go: downloading go.opentelemetry.io/otel/trace v1.42.0
+# github.com/caddyserver/caddy/v2/caddyconfig/httpcaddyfile [github.com/caddyserver/caddy/v2/caddyconfig/httpcaddyfile.test]
+caddyconfig/httpcaddyfile/options_test.go:267:12: undefined: mergeACMEIssuers
+go_test_package
+local_test_reproduction",[],"[""caddyconfig/httpcaddyfile/builtins.go"", ""caddyconfig/httpcaddyfile/tlsapp.go""]","[""modules/caddyhttp/server.go"", ""modules/caddyhttp/app.go"", ""caddyconfig/httpcaddyfile/builtins.go"", ""caddyconfig/httpcaddyfile/httptype.go"", ""context.go"", ""modules/caddyhttp/caddyauth/command.go"", ""caddyconfig/httpcaddyfile/serveroptions.go"", ""listeners.go"", ""modules/caddyhttp/caddyauth/basicauth.go"", ""admin_test.go""]",0.5,0.5,0.3333333333333333,sentence-transformers/all-MiniLM-L6-v2,
+eb750774632943e952f09d40,trace2code,caddyserver/caddy,7586e68e273fbe84b588e73c014d15d815413648,,"go test ./caddyconfig/caddyfile
+$ go test ./caddyconfig/caddyfile
+{""level"":""warn"",""ts"":1778079741.908521,""logger"":""caddyfile"",""msg"":""Placeholder {args[]} cannot have an empty index"",""file"":""test:1"",""import_chain"":[]}
+{""level"":""warn"",""ts"":1778079741.908549,""logger"":""caddyfile"",""msg"":""Variadic placeholder {args[-1:]} indices are out of bounds, only 10 argument(s) exist"",""file"":""test:1"",""import_chain"":[]}
+{""level"":""warn"",""ts"":1778079741.9085498,""logger"":""caddyfile"",""msg"":""Variadic placeholder {args[:11]} indices are out of bounds, only 10 argument(s) exist"",""file"":""test:1"",""import_chain"":[]}
+{""level"":""warn"",""ts"":1778079741.908552,""logger"":""caddyfile"",""msg"":""Variadic placeholder {args[10:0]} indices are out of bounds, only 10 argument(s) exist"",""file"":""test:1"",""import_chain"":[]}
+{""level"":""warn"",""ts"":1778079741.908871,""msg"":""Import file is empty"",""file"":""/Users/eyuansu62/llm_judge/a-good-project/data/repro_worktrees/caddyserver__caddy/828fff3aca966a551b73126c/caddyconfig/caddyfile/testdata/empty.txt""}
+{""level"":""warn"",""ts"":1778079741.9089122,""msg"":""Import file is empty"",""file"":""/Users/eyuansu62/llm_judge/a-good-project/data/repro_worktrees/caddyserver__caddy/828fff3aca966a551b73126c/caddyconfig/caddyfile/testdata/only_white_space.txt""}
+{""level"":""warn"",""ts"":1778079741.9114308,""msg"":""No files matching import glob pattern"",""pattern"":""notfound/*""}
+--- FAIL: TestImportedSnippetDefinitionRetainsBlockPlaceholder (0.00s)
+    --- FAIL: TestImportedSnippetDefinitionRetainsBlockPlaceholder/with_nested_block (0.00s)
+        parse_test.go:1022: expected 3 segments, got 2
+FAIL
+FAIL	github.com/caddyserver/caddy/v2/caddyconfig/caddyfile	0.752s
+FAIL
+go_test_package
+local_test_reproduction",[],"[""caddyconfig/caddyfile/parse.go""]","[""caddyconfig/caddyfile/parse_test.go"", ""caddyconfig/caddyfile/parse.go"", ""caddyconfig/caddyfile/importargs.go"", ""caddyconfig/httpcaddyfile/builtins_test.go"", ""caddyconfig/httpcaddyfile/options_test.go"", ""cmd/main_test.go"", ""modules/logging/filewriter_test.go"", ""caddyconfig/httpcaddyfile/testdata/import_variadic_with_import.txt"", ""cmd/commandfuncs.go"", ""caddyconfig/caddyfile/testdata/import_args1.txt""]",1.0,1.0,0.5,sentence-transformers/all-MiniLM-L6-v2,
+f7d79ec3fd20e651c379facb,trace2code,caddyserver/caddy,95941a71e87d6ccd6318bfd95c56929b01edfafd,,"go test ./modules/caddyhttp
+$ go test ./modules/caddyhttp
+FAIL	github.com/caddyserver/caddy/v2/modules/caddyhttp [build failed]
+FAIL
+
+go: downloading github.com/caddyserver/certmagic v0.25.1
+go: downloading golang.org/x/crypto/x509roots/fallback v0.0.0-20250927194341-2beaa59a3c99
+go: downloading github.com/mholt/acmez/v3 v3.1.4
+go: downloading github.com/smallstep/certificates v0.30.0-rc2.0.20260211214201-20608299c29c
+go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260128011058-8636f8732409
+go: downloading github.com/kylelemons/godebug v1.1.0
+go: downloading go.step.sm/crypto v0.76.0
+go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260128011058-8636f8732409
+go: downloading github.com/miekg/dns v1.1.70
+go: downloading github.com/smallstep/nosql v0.7.0
+go: downloading google.golang.org/grpc v1.78.0
+go: downloading google.golang.org/api v0.265.0
+go: downloading filippo.io/edwards25519 v1.1.0
+go: downloading github.com/Masterminds/semver/v3 v3.3.1
+go: downloading golang.org/x/oauth2 v0.34.0
+go: downloading go.etcd.io/bbolt v1.3.10
+go: downloading github.com/go-sql-driver/mysql v1.8.1
+go: downloading github.com/jackc/pgx/v5 v5.6.0
+go: downloading github.com/klauspost/compress v1.18.4
+go: downloading github.com/jackc/puddle/v2 v2.2.1
+go: downloading github.com/jackc/pgservicefile v0.0.0-20221227161230-091c0ba34f0a
+go: downloading golang.org/x/sync v0.19.0
+go: downloading cloud.google.com/go/auth v0.18.1
+go: downloading github.com/googleapis/gax-go/v2 v2.17.0
+go: downloading go.opentelemetry.io/otel v1.40.0
+go: downloading go.opentelemetry.io/otel/metric v1.40.0
+go: downloading go.opentelemetry.io/otel/trace v1.40.0
+go: downloading github.com/googleapis/enterprise-certificate-proxy v0.3.11
+# github.com/caddyserver/caddy/v2/modules/caddyhttp [github.com/caddyserver/caddy/v2/modules/caddyhttp.test]
+modules/caddyhttp/metrics_test.go:50:8: undefined: newMetricsInstrumentedRoute
+modules/caddyhttp/metrics_test.go:71:7: undefined: newMetricsInstrumentedRoute
+modules/caddyhttp/metrics_test.go:90:7: undefined: newMetricsInstrumentedRoute
+modules/caddyhttp/metrics_test.go:224:8: undefined: newMetricsInstrumentedRoute
+modules/caddyhttp/metrics_test.go:245:7: undefined: newMetricsInstrumentedRoute
+modules/caddyhttp/metrics_test.go:264:7: undefined: newMetricsInstrumentedRoute
+modules/caddyhttp/metrics_test.go:397:8: undefined: newMetricsInstrumentedRoute
+modules/caddyhttp/metrics_test.go:452:8: undefined: newMetricsInstrumentedRoute
+modules/caddyhttp/metrics_test.go:502:8: undefined: newMetricsInstrumentedRoute
+modules/caddyhttp/metrics_test.go:538:8: undefined: newMetricsInstrumentedRoute
+modules/caddyhttp/metrics_test.go:538:8: too many errors
+go_test_package
+local_test_reproduction",[],"[""modules/caddyhttp/metrics.go"", ""modules/caddyhttp/routes.go""]","[""modules/caddytls/ech.go"", ""modules/caddytls/capools.go"", ""modules/caddyhttp/server.go"", ""modules/caddypki/adminapi.go"", ""caddytest/integration/h2listener_test.go"", ""admin_test.go"", ""modules/caddyhttp/caddyauth/basicauth.go"", ""modules/caddypki/crypto.go"", ""modules/caddyhttp/celmatcher.go"", ""modules/caddyhttp/errors.go""]",0.0,0.0,0.0,sentence-transformers/all-MiniLM-L6-v2,
+2d65eeb2c97d07f557b1ddb2,trace2code,clap-rs/clap,e82e1edf76bcbddf5fe53428d297520d76a6a300,,"cargo test
+$ cargo test
+
+   Compiling proc-macro2 v1.0.94
+   Compiling unicode-ident v1.0.12
+   Compiling serde v1.0.204
+   Compiling anstyle v1.0.10
+   Compiling utf8parse v0.2.2
+   Compiling crossbeam-utils v0.8.20
+   Compiling colorchoice v1.0.1
+   Compiling is_terminal_polyfill v1.70.0
+   Compiling anstyle-parse v0.2.4
+   Compiling anstyle-query v1.1.0
+   Compiling libc v0.2.155
+   Compiling serde_json v1.0.120
+   Compiling ryu v1.0.18
+   Compiling anstream v0.6.14
+   Compiling itoa v1.0.11
+   Compiling rayon-core v1.12.1
+   Compiling escargot v0.5.13
+   Compiling utf8-width v0.1.7
+   Compiling html-escape v0.2.13
+   Compiling anstyle-lossy v1.1.3
+   Compiling equivalent v1.0.1
+   Compiling unicode-width v0.2.0
+   Compiling once_cell v1.19.0
+   Compiling hashbrown v0.14.5
+   Compiling crossbeam-epoch v0.9.18
+   Compiling log v0.4.22
+   Compiling quote v1.0.39
+   Compiling syn v2.0.99
+   Compiling crossbeam-deque v0.8.5
+   Compiling winnow v0.7.11
+   Compiling target-triple v0.1.3
+   Compiling indexmap v2.2.6
+   Compiling anstyle-svg v0.1.7
+   Compiling os_pipe v1.2.0
+   Compiling wait-timeout v0.2.0
+   Compiling snapbox-macros v0.3.10
+   Compiling humantime v2.1.0
+   Compiling normalize-line-endings v0.3.0
+   Compiling winnow v0.6.13
+   Compiling clap_lex v0.7.6 (/Users/eyuansu62/llm_judge/a-good-project/data/repro_worktrees/clap-rs__clap/ab51d1a1e5a81742420a3175/clap_lex)
+   Compiling semver v1.0.26
+   Compiling rustversion v1.0.21
+   Compiling glob v0.3.1
+   Compiling either v1.13.0
+   Compiling toml_writer v1.0.0
+   Compiling strsim v0.11.1
+   Compiling similar v2.5.0
+   Compiling clap_builder v4.5.52 (/Users/eyuansu62/llm_judge/a-good-project/data/repro_worktrees/clap-rs__clap/ab51d1a1e5a81742420a3175/clap_builder)
+   Compiling toml_parser v1.0.0
+   Compiling rayon v1.10.0
+   Compiling serde_derive v1.0.204
+   Compiling automod v1.0.15
+   Compiling termcolor v1.4.1
+   Compiling shlex v1.3.0
+   Compiling clap-cargo v0.15.2
+   Compiling jiff v0.2.15
+   Compiling clap v4.5.52 (/Users/eyuansu62/llm_judge/a-good-project/data/repro_worktrees/clap-rs__clap/ab51d1a1e5a81742420a3175)
+   Compiling serde_spanned v0.6.6
+   Compiling toml_datetime v0.7.0
+   Compiling serde_spanned v1.0.0
+   Compiling toml_datetime v0.6.6
+   Compiling toml v0.9.0
+   Compiling humantime-serde v1.1.1
+   Compiling toml_edit v0.22.15
+   Compiling snapbox v0.6.21
+   Compiling trycmd v0.15.9
+   Compiling trybuild v1.0.106
+error[E0599]: no method named `default_values_if` found for struct `clap::Arg` in the current scope
+   --> tests/builder/default_vals.rs:326:18
+    |
+323 | /             Arg::new(""args"")
+324 | |                 .long(""args"")
+325 | |                 .num_args(2)
+326 | |                 .default_values_if(""opt"", ""value"", [""df1"",""df2""]),
+    | |_________________-^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `default_value_if` with a similar name
+    |
+326 |                 .default_value_if(""opt"", ""value"", [""df1"",""df2""]),
+    |                  ~~~~~~~~~~~~~~~~
+
+error[E0599]: no method named `default_values_if` found for struct `clap::Arg` in the current scope
+   --> tests/builder/default_vals.rs:358:18
+    |
+355 | /             Arg::new(""args"")
+356 | |                 .long(""args"")
+357 | |                 .num_args(2)
+358 | |                 .default_values_if(""opt"", ""value"", [""df1"", ""df2""]),
+    | |_________________-^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `default_value_if` with a similar name
+    |
+358 |                 .default_value_if(""opt"", ""value"", [""df1"", ""df2""]),
+    |                  ~~~~~~~~~~~~~~~~
+
+error[E0599]: no method named `default_values_if` found for struct `clap::Arg` in the current scope
+   --> tests/builder/default_vals.rs:390:18
+    |
+387 | /             Arg::new(""args"")
+388 | |                 .long(""args"")
+389 | |                 .num_args(2)
+390 | |                 .default_values_if(""opt"", ""value"", [""df1"", ""df2""])
+    | |_________________-^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `default_value_if` with a
+...[truncated]
+cargo_test_guess
+local_test_reproduction",[],"[""clap_builder/src/builder/arg.rs"", ""clap_builder/src/parser/parser.rs""]","[""tests/builder/cargo.rs"", ""examples/tutorial_builder/02_crate.rs"", ""src/_features.rs"", ""clap_derive/Cargo.toml"", ""src/_cookbook/mod.rs"", ""clap_complete/tests/testsuite/common.rs"", ""src/_derive/_tutorial.rs"", ""src/_tutorial.rs"", ""tests/builder/error.rs"", ""clap_builder/src/macros.rs""]",0.0,0.0,0.0,sentence-transformers/all-MiniLM-L6-v2,
+19c290f5b37ff6d5a93db942,trace2code,etcd-io/etcd,be3acf4ed017efb7008beb08585d890e5364ce93,,"go test ./cache
+$ go test ./cache
+FAIL	go.etcd.io/etcd/cache/v3 [build failed]
+FAIL
+
+# go.etcd.io/etcd/cache/v3 [go.etcd.io/etcd/cache/v3.test]
+cache/progress_requestor_test.go:109:48: undefined: Clock
+cache/progress_requestor_test.go:116:3: undefined: conditionalProgressRequestor
+cache/cache_test.go:710:34: undefined: conditionalProgressRequestor
+cache/cache_test.go:711:9: undefined: newConditionalProgressRequestor
+cache/cache_test.go:711:66: undefined: realClock
+cache/cache_test.go:714:62: undefined: progressRequestor
+cache/cache_test.go:727:3: unknown field progressRequestor in struct literal of type Cache
+cache/cache_test.go:736:15: c.waitTillRevision undefined (type *Cache has no field or method waitTillRevision)
+cache/cache_test.go:749:4: unknown field progressRequestor in struct literal of type Cache
+cache/fake_clock_test.go:40:47: undefined: Timer
+cache/cache_test.go:749:4: too many errors
+go_test_package
+local_test_reproduction",[],"[""cache/cache.go"", ""cache/config.go""]","[""cache/go.mod"", ""go.mod"", ""tests/go.mod"", ""cache/demux_test.go"", ""cache/ringbuffer_test.go"", ""cache/cache_test.go"", ""server/etcdserver/server_test.go"", ""cache/store_test.go"", ""cache/ready_test.go"", ""CHANGELOG/CHANGELOG-2.3.md""]",0.0,0.0,0.0,sentence-transformers/all-MiniLM-L6-v2,
+a9432b3d44a06f48f40060bb,trace2code,etcd-io/etcd,c64f8fd68c2e75cc65b88bc0d956547a5f77cab1,,"go test ./cache
+$ go test ./cache
+FAIL	go.etcd.io/etcd/cache/v3 [build failed]
+FAIL
+
+go: downloading go1.26.1 (darwin/arm64)
+go: downloading k8s.io/utils v0.0.0-20260108192941-914a6e750570
+go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260209200024-4cfbd4190f57
+go: downloading github.com/google/go-cmp v0.7.0
+go: downloading github.com/coreos/go-semver v0.3.1
+go: downloading github.com/coreos/go-systemd/v22 v22.7.0
+go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260209200024-4cfbd4190f57
+go: downloading github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+go: downloading github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
+# go.etcd.io/etcd/cache/v3 [go.etcd.io/etcd/cache/v3.test]
+cache/demux_test.go:350:5: d.BroadcastProgress undefined (type *demux has no field or method BroadcastProgress)
+cache/demux_test.go:369:5: d.BroadcastProgress undefined (type *demux has no field or method BroadcastProgress)
+cache/demux_test.go:387:5: d.BroadcastProgress undefined (type *demux has no field or method BroadcastProgress)
+go_test_package
+local_test_reproduction",[],"[""cache/cache.go"", ""cache/demux.go""]","[""api/go.mod"", ""cache/go.mod"", ""client/v3/go.mod"", ""tools/mod/go.mod"", ""server/go.mod"", ""pkg/go.mod"", ""tools/testgrid-analysis/go.mod"", ""CHANGELOG/CHANGELOG-2.3.md"", ""client/v3/retry.go"", ""api/v3rpc/rpctypes/error.go""]",0.0,0.0,0.0,sentence-transformers/all-MiniLM-L6-v2,
