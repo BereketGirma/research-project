@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#222}.t{font-size:21px;font-weight:600}.l{font-size:13px}.v{font-size:11px;font-weight:600}.g{stroke:#ddd}.a{stroke:#333}</style>
+<text x="450.0" y="32" text-anchor="middle" class="t">Recall@5 by task type and retrieval method</text>
+<line x1="90" y1="450.0" x2="870" y2="450.0" class="g"/>
+<text x="80" y="454.0" text-anchor="end" class="l">0.00</text>
+<line x1="90" y1="374.0" x2="870" y2="374.0" class="g"/>
+<text x="80" y="378.0" text-anchor="end" class="l">0.20</text>
+<line x1="90" y1="298.0" x2="870" y2="298.0" class="g"/>
+<text x="80" y="302.0" text-anchor="end" class="l">0.40</text>
+<line x1="90" y1="222.0" x2="870" y2="222.0" class="g"/>
+<text x="80" y="226.0" text-anchor="end" class="l">0.60</text>
+<line x1="90" y1="146.0" x2="870" y2="146.0" class="g"/>
+<text x="80" y="150.0" text-anchor="end" class="l">0.80</text>
+<line x1="90" y1="70.0" x2="870" y2="70.0" class="g"/>
+<text x="80" y="74.0" text-anchor="end" class="l">1.00</text>
+<rect x="123.80000000000001" y="298.764367816092" width="46.903999999999996" height="151.23563218390802" fill="#3B6FB6"/>
+<text x="147.252" y="293.764367816092" text-anchor="middle" class="v">0.398</text>
+<rect x="181.0" y="320.0574712643678" width="46.903999999999996" height="129.9425287356322" fill="#D97732"/>
+<text x="204.452" y="315.0574712643678" text-anchor="middle" class="v">0.342</text>
+<rect x="238.20000000000002" y="276.92528735632186" width="46.903999999999996" height="173.07471264367814" fill="#4D9349"/>
+<text x="261.65200000000004" y="271.92528735632186" text-anchor="middle" class="v">0.455</text>
+<text x="220.0" y="478" text-anchor="middle" class="l">edit2ripple</text>
+<rect x="383.8" y="313.3003300330033" width="46.903999999999996" height="136.69966996699668" fill="#3B6FB6"/>
+<text x="407.252" y="308.3003300330033" text-anchor="middle" class="v">0.360</text>
+<rect x="441.0" y="365.34653465346537" width="46.903999999999996" height="84.65346534653463" fill="#D97732"/>
+<text x="464.452" y="360.34653465346537" text-anchor="middle" class="v">0.223</text>
+<rect x="498.20000000000005" y="339.63696369636966" width="46.903999999999996" height="110.36303630363034" fill="#4D9349"/>
+<text x="521.652" y="334.63696369636966" text-anchor="middle" class="v">0.290</text>
+<text x="480.0" y="478" text-anchor="middle" class="l">trace2code</text>
+<rect x="643.8" y="397.42138364779873" width="46.903999999999996" height="52.578616352201266" fill="#3B6FB6"/>
+<text x="667.252" y="392.42138364779873" text-anchor="middle" class="v">0.138</text>
+<rect x="701.0" y="362.1698113207547" width="46.903999999999996" height="87.83018867924528" fill="#D97732"/>
+<text x="724.452" y="357.1698113207547" text-anchor="middle" class="v">0.231</text>
+<rect x="758.1999999999999" y="357.38993710691824" width="46.903999999999996" height="92.61006289308176" fill="#4D9349"/>
+<text x="781.6519999999999" y="352.38993710691824" text-anchor="middle" class="v">0.244</text>
+<text x="740.0" y="478" text-anchor="middle" class="l">code2test</text>
+<text x="22" y="260.0" text-anchor="middle" class="l" transform="rotate(-90 22 260.0)">Mean Recall@5</text>
+<rect x="90" y="510" width="13" height="13" fill="#3B6FB6"/>
+<text x="109" y="521" class="l">BM25</text>
+<rect x="260" y="510" width="13" height="13" fill="#D97732"/>
+<text x="279" y="521" class="l">Semantic</text>
+<rect x="430" y="510" width="13" height="13" fill="#4D9349"/>
+<text x="449" y="521" class="l">Hybrid RRF</text>
+</svg>

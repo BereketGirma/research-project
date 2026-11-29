@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#222}.t{font-size:21px;font-weight:600}.l{font-size:13px}.v{font-size:11px;font-weight:600}.g{stroke:#ddd}.a{stroke:#333}</style>
+<text x="450.0" y="32" text-anchor="middle" class="t">MRR by task type and retrieval method</text>
+<line x1="90" y1="450.0" x2="870" y2="450.0" class="g"/>
+<text x="80" y="454.0" text-anchor="end" class="l">0.00</text>
+<line x1="90" y1="374.0" x2="870" y2="374.0" class="g"/>
+<text x="80" y="378.0" text-anchor="end" class="l">0.20</text>
+<line x1="90" y1="298.0" x2="870" y2="298.0" class="g"/>
+<text x="80" y="302.0" text-anchor="end" class="l">0.40</text>
+<line x1="90" y1="222.0" x2="870" y2="222.0" class="g"/>
+<text x="80" y="226.0" text-anchor="end" class="l">0.60</text>
+<line x1="90" y1="146.0" x2="870" y2="146.0" class="g"/>
+<text x="80" y="150.0" text-anchor="end" class="l">0.80</text>
+<line x1="90" y1="70.0" x2="870" y2="70.0" class="g"/>
+<text x="80" y="74.0" text-anchor="end" class="l">1.00</text>
+<rect x="123.80000000000001" y="290.51231527093597" width="46.903999999999996" height="159.48768472906403" fill="#3B6FB6"/>
+<text x="147.252" y="285.51231527093597" text-anchor="middle" class="v">0.420</text>
+<rect x="181.0" y="325.4548440065681" width="46.903999999999996" height="124.54515599343188" fill="#D97732"/>
+<text x="204.452" y="320.4548440065681" text-anchor="middle" class="v">0.328</text>
+<rect x="238.20000000000002" y="271.1587301587301" width="46.903999999999996" height="178.84126984126988" fill="#4D9349"/>
+<text x="261.65200000000004" y="266.1587301587301" text-anchor="middle" class="v">0.471</text>
+<text x="220.0" y="478" text-anchor="middle" class="l">edit2ripple</text>
+<rect x="383.8" y="374.4329718686154" width="46.903999999999996" height="75.56702813138457" fill="#3B6FB6"/>
+<text x="407.252" y="369.4329718686154" text-anchor="middle" class="v">0.199</text>
+<rect x="441.0" y="400.91741316988845" width="46.903999999999996" height="49.08258683011155" fill="#D97732"/>
+<text x="464.452" y="395.91741316988845" text-anchor="middle" class="v">0.129</text>
+<rect x="498.20000000000005" y="379.8555712714128" width="46.903999999999996" height="70.14442872858717" fill="#4D9349"/>
+<text x="521.652" y="374.8555712714128" text-anchor="middle" class="v">0.185</text>
+<text x="480.0" y="478" text-anchor="middle" class="l">trace2code</text>
+<rect x="643.8" y="412.55907457322553" width="46.903999999999996" height="37.44092542677447" fill="#3B6FB6"/>
+<text x="667.252" y="407.55907457322553" text-anchor="middle" class="v">0.099</text>
+<rect x="701.0" y="388.1418837975442" width="46.903999999999996" height="61.85811620245579" fill="#D97732"/>
+<text x="724.452" y="383.1418837975442" text-anchor="middle" class="v">0.163</text>
+<rect x="758.1999999999999" y="397.6760257562145" width="46.903999999999996" height="52.32397424378553" fill="#4D9349"/>
+<text x="781.6519999999999" y="392.6760257562145" text-anchor="middle" class="v">0.138</text>
+<text x="740.0" y="478" text-anchor="middle" class="l">code2test</text>
+<text x="22" y="260.0" text-anchor="middle" class="l" transform="rotate(-90 22 260.0)">Mean MRR</text>
+<rect x="90" y="510" width="13" height="13" fill="#3B6FB6"/>
+<text x="109" y="521" class="l">BM25</text>
+<rect x="260" y="510" width="13" height="13" fill="#D97732"/>
+<text x="279" y="521" class="l">Semantic</text>
+<rect x="430" y="510" width="13" height="13" fill="#4D9349"/>
+<text x="449" y="521" class="l">Hybrid RRF</text>
+</svg>

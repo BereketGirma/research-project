@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#222}.t{font-size:21px;font-weight:600}.l{font-size:13px}.v{font-size:11px;font-weight:600}.g{stroke:#ddd}.a{stroke:#333}</style>
+<text x="450.0" y="32" text-anchor="middle" class="t">Unique method wins and tied-best outcomes by task type</text>
+<line x1="90" y1="450.0" x2="870" y2="450.0" class="g"/>
+<text x="80" y="454.0" text-anchor="end" class="l">0.00</text>
+<line x1="90" y1="374.0" x2="870" y2="374.0" class="g"/>
+<text x="80" y="378.0" text-anchor="end" class="l">63.60</text>
+<line x1="90" y1="298.0" x2="870" y2="298.0" class="g"/>
+<text x="80" y="302.0" text-anchor="end" class="l">127.20</text>
+<line x1="90" y1="222.0" x2="870" y2="222.0" class="g"/>
+<text x="80" y="226.0" text-anchor="end" class="l">190.80</text>
+<line x1="90" y1="146.0" x2="870" y2="146.0" class="g"/>
+<text x="80" y="150.0" text-anchor="end" class="l">254.40</text>
+<line x1="90" y1="70.0" x2="870" y2="70.0" class="g"/>
+<text x="80" y="74.0" text-anchor="end" class="l">318.00</text>
+<rect x="123.80000000000001" y="430.8805031446541" width="35.178" height="19.119496855345915" fill="#3B6FB6"/>
+<text x="141.389" y="425.8805031446541" text-anchor="middle" class="v">16.000</text>
+<rect x="166.70000000000002" y="430.8805031446541" width="35.178" height="19.119496855345915" fill="#D97732"/>
+<text x="184.28900000000002" y="425.8805031446541" text-anchor="middle" class="v">16.000</text>
+<rect x="209.60000000000002" y="442.8301886792453" width="35.178" height="7.169811320754718" fill="#4D9349"/>
+<text x="227.18900000000002" y="437.8301886792453" text-anchor="middle" class="v">6.000</text>
+<rect x="252.5" y="287.4842767295597" width="35.178" height="162.51572327044028" fill="#777777"/>
+<text x="270.089" y="282.4842767295597" text-anchor="middle" class="v">136.000</text>
+<text x="220.0" y="478" text-anchor="middle" class="l">edit2ripple</text>
+<rect x="383.8" y="380.69182389937106" width="35.178" height="69.30817610062894" fill="#3B6FB6"/>
+<text x="401.389" y="375.69182389937106" text-anchor="middle" class="v">58.000</text>
+<rect x="426.7" y="423.71069182389937" width="35.178" height="26.289308176100633" fill="#D97732"/>
+<text x="444.289" y="418.71069182389937" text-anchor="middle" class="v">22.000</text>
+<rect x="469.6" y="439.24528301886795" width="35.178" height="10.754716981132049" fill="#4D9349"/>
+<text x="487.189" y="434.24528301886795" text-anchor="middle" class="v">9.000</text>
+<rect x="512.5" y="194.27672955974845" width="35.178" height="255.72327044025155" fill="#777777"/>
+<text x="530.0889999999999" y="189.27672955974845" text-anchor="middle" class="v">214.000</text>
+<text x="480.0" y="478" text-anchor="middle" class="l">trace2code</text>
+<rect x="643.8" y="421.3207547169811" width="35.178" height="28.679245283018872" fill="#3B6FB6"/>
+<text x="661.3889999999999" y="416.3207547169811" text-anchor="middle" class="v">24.000</text>
+<rect x="686.6999999999999" y="401.0062893081761" width="35.178" height="48.99371069182388" fill="#D97732"/>
+<text x="704.289" y="396.0062893081761" text-anchor="middle" class="v">41.000</text>
+<rect x="729.5999999999999" y="441.6352201257862" width="35.178" height="8.36477987421381" fill="#4D9349"/>
+<text x="747.1889999999999" y="436.6352201257862" text-anchor="middle" class="v">7.000</text>
+<rect x="772.5" y="156.0377358490566" width="35.178" height="293.9622641509434" fill="#777777"/>
+<text x="790.0889999999999" y="151.0377358490566" text-anchor="middle" class="v">246.000</text>
+<text x="740.0" y="478" text-anchor="middle" class="l">code2test</text>
+<text x="22" y="260.0" text-anchor="middle" class="l" transform="rotate(-90 22 260.0)">Task-metric outcomes across three metrics</text>
+<rect x="90" y="510" width="13" height="13" fill="#3B6FB6"/>
+<text x="109" y="521" class="l">BM25</text>
+<rect x="260" y="510" width="13" height="13" fill="#D97732"/>
+<text x="279" y="521" class="l">Semantic</text>
+<rect x="430" y="510" width="13" height="13" fill="#4D9349"/>
+<text x="449" y="521" class="l">Hybrid RRF</text>
+<rect x="600" y="510" width="13" height="13" fill="#777777"/>
+<text x="619" y="521" class="l">Tied best</text>
+</svg>
