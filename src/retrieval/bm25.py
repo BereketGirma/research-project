@@ -1,7 +1,7 @@
-"""A small, file-level BM25 baseline for edit2ripple.
+"""A small, chunk-scored, file-level BM25 baseline.
 
 BM25 scores corpus chunks. The public result is deliberately file-level,
-because edit2ripple's gold labels are file paths rather than chunk IDs.
+because the evaluated ARB gold labels are file paths rather than chunk IDs.
 """
 
 from __future__ import annotations
@@ -57,7 +57,11 @@ def searchable_text(chunk: dict[str, Any]) -> str:
     return "\n".join(str(chunk.get(field) or "") for field in ("path", "symbol", "text"))
 
 
-def candidate_chunks(sample: dict[str, Any], chunks: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+def candidate_chunks(
+    sample: dict[str, Any],
+    chunks: Iterable[dict[str, Any]],
+    excluded_files: Iterable[str] | None = None,
+) -> list[dict[str, Any]]:
     """Return valid candidates after removing every anchor-file chunk.
 
     The anchor file is already provided to the task, so allowing any of its
@@ -65,26 +69,32 @@ def candidate_chunks(sample: dict[str, Any], chunks: Iterable[dict[str, Any]]) -
     would not measure ripple-file discovery.
     """
 
-    anchor_file = str((sample.get("query") or {}).get("anchor_file") or "")
-    return [chunk for chunk in chunks if str(chunk.get("path") or "") != anchor_file]
+    if excluded_files is None:
+        excluded = {str((sample.get("query") or {}).get("anchor_file") or "")}
+    else:
+        excluded = {str(path) for path in excluded_files if path}
+    return [chunk for chunk in chunks if str(chunk.get("path") or "") not in excluded]
 
 
 def rank_files(
     sample: dict[str, Any],
     chunks: Iterable[dict[str, Any]],
     top_k: int = 10,
+    *,
+    query_text: str | None = None,
+    excluded_files: Iterable[str] | None = None,
 ) -> list[FileResult]:
     """Score chunks with BM25 and retain the best-ranked chunk per file."""
 
     if top_k < 0:
         raise ValueError("top_k must be non-negative")
 
-    candidates = candidate_chunks(sample, chunks)
+    candidates = candidate_chunks(sample, chunks, excluded_files)
     if not candidates or top_k == 0:
         return []
 
     documents = [tokenize(searchable_text(chunk)) for chunk in candidates]
-    query_tokens = tokenize(build_query(sample))
+    query_tokens = tokenize(build_query(sample) if query_text is None else query_text)
     bm25 = BM25Okapi(documents)
     scores = bm25.get_scores(query_tokens)
 

@@ -48,6 +48,17 @@ class BM25Edit2RippleTests(unittest.TestCase):
         self.assertEqual(metrics.recall_at_10, 0.5)
         self.assertEqual(metrics.reciprocal_rank, 0.5)
 
+    def test_explicit_query_and_exclusions_support_other_task_types(self):
+        sample = {"query": {}}
+        chunks = [
+            {"path": "given.py", "symbol": "needle", "text": "needle", "chunk_id": "a"},
+            {"path": "gold.py", "symbol": "needle", "text": "needle", "chunk_id": "b"},
+        ]
+        results = rank_files(
+            sample, chunks, query_text="needle", excluded_files=("given.py",)
+        )
+        self.assertEqual([result.path for result in results], ["gold.py"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -56,6 +56,21 @@ class SemanticEdit2RippleTests(unittest.TestCase):
                 chunk_embeddings=np.zeros((2, 2), dtype=np.float32),
             )
 
+    def test_explicit_query_and_exclusions_support_other_task_types(self):
+        sample = {"query": {}}
+        chunks = [
+            {"path": "given.py", "symbol": "target", "text": "target", "chunk_id": "a"},
+            {"path": "gold.py", "symbol": "target", "text": "target", "chunk_id": "b"},
+        ]
+        results = rank_files(
+            sample,
+            chunks,
+            FakeEncoder(),
+            query_text="target",
+            excluded_files=("given.py",),
+        )
+        self.assertEqual([result.path for result in results], ["gold.py"])
+
 
 if __name__ == "__main__":
     unittest.main()

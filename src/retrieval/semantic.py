@@ -66,6 +66,8 @@ def rank_files(
     top_k: int = 10,
     batch_size: int = 64,
     chunk_embeddings: NDArray[np.floating[Any]] | None = None,
+    query_text: str | None = None,
+    excluded_files: Iterable[str] | None = None,
 ) -> list[SemanticFileResult]:
     """Rank chunks by cosine similarity and keep the best chunk per file.
 
@@ -89,10 +91,10 @@ def rank_files(
         if len(embeddings) != len(all_chunks):
             raise ValueError("chunk_embeddings must correspond one-to-one with chunks")
 
-    query_text = build_query(sample)
+    resolved_query = build_query(sample) if query_text is None else query_text
     query_embedding = np.asarray(
         model.encode(
-            query_text,
+            resolved_query,
             convert_to_numpy=True,
             normalize_embeddings=True,
             show_progress_bar=False,
@@ -101,11 +103,14 @@ def rank_files(
     if embeddings.ndim != 2 or embeddings.shape[1] != query_embedding.shape[0]:
         raise ValueError("Document and query embedding dimensions do not match")
 
-    anchor_file = str((sample.get("query") or {}).get("anchor_file") or "")
+    if excluded_files is None:
+        excluded = {str((sample.get("query") or {}).get("anchor_file") or "")}
+    else:
+        excluded = {str(path) for path in excluded_files if path}
     candidate_indices = [
         index
         for index, chunk in enumerate(all_chunks)
-        if str(chunk.get("path") or "") != anchor_file
+        if str(chunk.get("path") or "") not in excluded
     ]
     if not candidate_indices:
         return []
